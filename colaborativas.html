@@ -1,0 +1,128 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Redes colaborativas | Redes Industriais e Protocolos</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+    <header>
+        <h1>Redes Industriais e Protocolos de Comunicação</h1>
+        <nav><a href="index.html">Início</a><a 
+                href="rede.html">Rede e meios</a><a
+                href="ethernet-industrial.html">Ethernet industrial</a><a 
+                href="seriais.html">Seriais e barramentos</a><a 
+                href="processo.html">Instrumentação</a><a 
+                href="campo.html">Dispositivos de campo</a><a 
+                href="integracao.html">Integração</a><a 
+                href="colaborativas.html"class=ativo>Redes colaborativas</a><a
+                href="comparacao.html">Comparação</a><a/nav>
+       
+    </header>
+    <main>
+        <h2>Redes colaborativas e redes industriais</h2>
+        <section class="item">
+            <h3>O que são redes colaborativas</h3>
+            <p>Redes colaborativas são conjuntos de pessoas, máquinas, sistemas ou organizações que se conectam para
+                compartilhar informações, recursos e decisões em busca de um objetivo comum. Na indústria, a colaboração
+                acontece quando equipamentos de chão de fábrica, sistemas de supervisão, sistemas de gestão e até
+                empresas parceiras trocam dados de forma integrada, em vez de operarem isolados.</p>
+            <p>As redes industriais descritas neste site são a base física e lógica dessa colaboração: sem uma
+                comunicação confiável entre sensores, controladores e sistemas, não há troca de dados entre os
+                participantes da rede.</p>
+        </section>
+        <section class="item">
+            <h3>Redes industriais x redes colaborativas</h3>
+            <div class="tabela">
+                <table>
+                    <thead>
+                        <tr>
+                            <th>Aspecto</th>
+                            <th>Redes industriais</th>
+                            <th>Redes colaborativas</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr>
+                            <td>Foco</td>
+                            <td>Comunicação e controle entre dispositivos e máquinas</td>
+                            <td>Compartilhamento de informações e decisões entre pessoas, sistemas e organizações</td>
+                        </tr>
+                        <tr>
+                            <td>Exemplos de tecnologias</td>
+                            <td>PROFINET, EtherNet/IP, EtherCAT, PROFIBUS, Modbus, IO‑Link, AS‑i</td>
+                            <td>OPC UA, MQTT, Ethernet/TCP‑IP, Wi‑Fi, integração com sistemas de gestão</td>
+                        </tr>
+                        <tr>
+                            <td>Prioridade</td>
+                            <td>Tempo de resposta, previsibilidade e robustez</td>
+                            <td>Interoperabilidade, acesso aos dados e segurança da informação</td>
+                        </tr>
+                        <tr>
+                            <td>Pirâmide da automação</td>
+                            <td>Principalmente níveis 1 e 2</td>
+                            <td>Principalmente níveis 2, 3 e 4</td>
+                        </tr>
+                    </tbody>
+                </table>
+            </div>
+        </section>
+        <section class="item">
+            <h3>Como a colaboração acontece na indústria</h3>
+            <h4>Entre máquinas e sistemas</h4>
+            <p>Controladores, supervisórios e sistemas de gestão da produção trocam dados continuamente. Protocolos como
+                OPC UA e MQTT, descritos neste site, são usados para levar informações do chão de fábrica aos níveis
+                superiores da pirâmide, enquanto redes como PROFINET e EtherNet/IP conectam controladores e dispositivos
+                de campo.</p>
+            <h4>Entre pessoas e máquinas</h4>
+            <p>Interfaces homem-máquina (IHMs), supervisórios e dispositivos móveis conectados por Ethernet ou Wi‑Fi
+                permitem que operadores acompanhem e interajam com o processo. Robôs colaborativos (cobots), que
+                trabalham no mesmo espaço das pessoas, também precisam se comunicar com os controladores da máquina,
+                normalmente por Ethernet industrial, conforme o modelo e o fabricante.</p>
+            <h4>Entre áreas e empresas</h4>
+            <p>Dados de produção podem ser compartilhados com manutenção, qualidade, logística e com parceiros da cadeia
+                produtiva. Isso depende de integração entre a rede de automação e a rede corporativa, feita com cuidado
+                para não comprometer o controle do processo.</p>
+        </section>
+        <section class="item">
+            <h3>Papel das tecnologias estudadas</h3>
+            <ul>
+                <li><strong>Ethernet e Wi‑Fi:</strong> infraestrutura comum que conecta equipamentos, IHMs e sistemas.
+                </li>
+                <li><strong>Fibra óptica:</strong> enlaces longos e imunes a interferência entre áreas da planta.</li>
+                <li><strong>PROFINET, EtherNet/IP, EtherCAT e Modbus TCP:</strong> comunicação entre controladores e
+                    dispositivos usando Ethernet.</li>
+                <li><strong>OPC UA:</strong> troca segura e estruturada de informações entre equipamentos, sistemas de
+                    automação e aplicações empresariais.</li>
+                <li><strong>MQTT:</strong> envio leve de dados por publicação/assinatura, muito usado em telemetria e
+                    IIoT.</li>
+            </ul>
+        </section>
+        <section class="item">
+            <h3>Cuidados em redes colaborativas</h3>
+            <ul>
+                <li><strong>Segurança:</strong> autenticação, certificados e criptografia (como TLS no MQTT e os
+                    recursos de segurança do OPC UA) e controle de acesso.</li>
+                <li><strong>Separação de funções:</strong> dados para supervisão e integração não devem substituir redes
+                    determinísticas de controle de máquina.</li>
+                <li><strong>Interoperabilidade:</strong> equipamentos de fabricantes diferentes precisam usar padrões
+                    compatíveis.</li>
+                <li><strong>Desempenho:</strong> Wi‑Fi, TCP/IP e brokers não garantem tempo determinístico por si só.
+                </li>
+            </ul>
+        </section>
+        <section class="item">
+            <h3>Conclusão</h3>
+            <p>Redes industriais e redes colaborativas se complementam: as industriais garantem comunicação confiável e
+                previsível no controle do processo, e as colaborativas aproveitam esses dados para integrar pessoas,
+                sistemas e organizações. A escolha das tecnologias deve considerar o objetivo de cada camada da pirâmide
+                da automação.</p>
+        </section>
+    </main>
+    <footer>Pesquisa técnica • Curso Técnico em Cibersistemas • SENAI © ™</footer>
+</body>
+
+</html>

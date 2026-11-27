@@ -1,0 +1,128 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Ethernet industrial | Redes Industriais e Protocolos</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+    <header>
+        <h1>Redes Industriais e Protocolos de Comunicação</h1>
+        <nav><a href="index.html">Início</a><a 
+                href="rede.html">Rede e meios</a><a
+                href="ethernet-industrial.html" class=ativo >Ethernet industrial</a><a 
+                href="seriais.html">Seriais e barramentos</a><a 
+                href="processo.html">Instrumentação</a><a 
+                href="campo.html">Dispositivos de campo</a><a 
+                href="integracao.html">Integração</a><a 
+                href="colaborativas.html">Redes colaborativas</a><a
+                href="comparacao.html">Comparação</a><a/nav>
+    </header>
+    <main>
+        <h2>Protocolos sobre Ethernet</h2>
+        <section class="item">
+            <h3>PROFINET</h3>
+            <p>Protocolo de Ethernet industrial usado para comunicação entre controladores, dispositivos de campo,
+                remotas de I/O, acionamentos e sistemas de supervisão.</p>
+            <h4>Estrutura física e cabeamento</h4>
+            <p>Utiliza infraestrutura Ethernet, normalmente cabo de par trançado industrial blindado com conectores RJ45
+                ou M12; também pode utilizar fibra óptica. Suporta estrela, linha e anel, conforme switches e
+                dispositivos.</p>
+            <h4>Interface elétrica e transmissão de sinais</h4>
+            <p>Em cobre, utiliza sinalização Ethernet diferencial; em fibra, sinal óptico. A alimentação não é inerente
+                ao protocolo, embora existam soluções de alimentação e dados em cabos ou sistemas específicos.
+                Blindagem, aterramento e conectores industriais ajudam contra ruídos.</p>
+            <h4>Enlace e acesso ao meio (MAC)</h4>
+            <p>Utiliza quadros Ethernet e endereços MAC. A comunicação pode ocorrer por TCP/IP para serviços não
+                cíclicos e por mecanismos PROFINET em tempo real (RT/IRT) para dados de automação. O formato e a
+                prioridade dependem da classe de comunicação.</p>
+            <h4>Parâmetros e desempenho</h4>
+            <p>A base Ethernet opera normalmente a 100 Mbps ou 1 Gbps, conforme equipamentos. O comprimento típico de um
+                segmento de cobre é até 100 m; fibra amplia a distância. RT oferece comunicação cíclica com prioridade;
+                IRT pode fornecer sincronismo e tempos mais previsíveis com hardware compatível.</p>
+            <p class="pir"><strong>Pirâmide da automação:</strong> níveis 1 e 2.</p>
+            <figure><img src="img/profinet.jpg" alt="PROFINET">
+                <figcaption>Exemplo de cabeamento industrial Ethernet, com conector M12/RJ45.</figcaption>
+            </figure>
+        </section>
+        <section class="item">
+            <h3>ETHERNET/IP</h3>
+            <p>É um protocolo de Ethernet industrial que utiliza o modelo CIP (Common Industrial Protocol) sobre redes
+                Ethernet e TCP/IP ou UDP/IP.</p>
+            <h4>Estrutura física e cabeamento</h4>
+            <p>Usa Ethernet padrão, com par trançado industrial e conectores RJ45/M12, ou fibra por equipamentos
+                apropriados. Topologias comuns: estrela, linha e anel, conforme a infraestrutura.</p>
+            <h4>Interface elétrica e transmissão de sinais</h4>
+            <p>A interface física segue Ethernet; em cobre há sinais diferenciais e em fibra sinais ópticos. Não fornece
+                alimentação obrigatória pelo cabo de comunicação. Blindagem, aterramento e componentes industriais
+                ajudam na imunidade a ruídos.</p>
+            <h4>Enlace e acesso ao meio (MAC)</h4>
+            <p>Utiliza quadros Ethernet e endereçamento MAC. CIP organiza os dados e serviços. Mensagens explícitas
+                normalmente usam TCP; mensagens implícitas de I/O usam UDP para troca cíclica de dados.</p>
+            <h4>Parâmetros e desempenho</h4>
+            <p>A velocidade depende da Ethernet utilizada, comumente 100 Mbps ou 1 Gbps. Segmentos de cobre normalmente
+                chegam a 100 m; fibra permite distâncias maiores. O desempenho depende de RPI, carga da rede, switches e
+                configuração; não se deve presumir determinismo rígido em qualquer instalação.</p>
+            <p class="pir"><strong>Pirâmide da automação:</strong> níveis 1 e 2.</p>
+            <figure><img src="img/ethernetip.jpg" alt="ETHERNET/IP">
+                <figcaption>Exemplo de conexão Ethernet industrial; a rede pode usar cobre ou fibra.</figcaption>
+            </figure>
+        </section>
+        <section class="item">
+            <h3>ETHERCAT</h3>
+            <p>É uma tecnologia de Ethernet industrial projetada para comunicação de alto desempenho, especialmente em
+                controle de movimento e sincronização de máquinas.</p>
+            <h4>Estrutura física e cabeamento</h4>
+            <p>Utiliza Ethernet, geralmente cabos industriais de par trançado e conectores RJ45 ou M12; fibra também
+                pode ser usada em soluções compatíveis. Suporta linha, árvore, estrela e anel, conforme os dispositivos
+                e módulos.</p>
+            <h4>Interface elétrica e transmissão de sinais</h4>
+            <p>A camada física segue Ethernet, com sinalização diferencial em cobre ou óptica em fibra. A alimentação
+                normalmente é separada, embora equipamentos possam ter soluções próprias de alimentação. Cabos
+                industriais e aterramento adequado ajudam a reduzir interferências.</p>
+            <h4>Enlace e acesso ao meio (MAC)</h4>
+            <p>O mestre envia um quadro que é processado em passagem pelos dispositivos escravos; cada dispositivo lê e
+                insere seus dados enquanto o quadro atravessa o nó. Isso reduz atrasos de processamento individual e
+                permite sincronização distribuída.</p>
+            <h4>Parâmetros e desempenho</h4>
+            <p>A velocidade tradicional é 100 Mbps full-duplex. O comprimento de cada segmento de cobre é tipicamente
+                até 100 m; a distância total depende da topologia e dos meios usados. O protocolo oferece ciclos muito
+                curtos e sincronização precisa, mas o resultado depende do hardware e do projeto.</p>
+            <p class="pir"><strong>Pirâmide da automação:</strong> níveis 1 e 2.</p>
+            <figure><img src="img/ethercat.jpg" alt="ETHERCAT">
+                <figcaption>Conexão Ethernet industrial usada em redes de automação e controle de movimento.
+                </figcaption>
+            </figure>
+        </section>
+        <section class="item">
+            <h3>MODBUS TCP</h3>
+            <p>É a adaptação do protocolo Modbus para redes Ethernet TCP/IP, permitindo a comunicação entre
+                controladores, supervisórios, medidores e outros equipamentos.</p>
+            <h4>Estrutura física e cabeamento</h4>
+            <p>Não possui cabeamento físico próprio: utiliza a infraestrutura Ethernet, como par trançado com RJ45 ou
+                fibra com transceptores adequados. Topologias comuns são estrela, linha e anel, conforme a rede.</p>
+            <h4>Interface elétrica e transmissão de sinais</h4>
+            <p>A sinalização é definida pela Ethernet utilizada: elétrica diferencial em cobre ou óptica em fibra. Não
+                fornece alimentação pelo protocolo; dispositivos usam fontes próprias ou PoE quando suportado pela
+                infraestrutura.</p>
+            <h4>Enlace e acesso ao meio (MAC)</h4>
+            <p>Utiliza TCP/IP e normalmente a porta TCP 502. O quadro Modbus TCP contém cabeçalho MBAP e a unidade de
+                dados PDU, com código de função e dados. Diferentemente do Modbus RTU, não utiliza CRC no quadro Modbus
+                TCP, pois a integridade é tratada pelas camadas inferiores.</p>
+            <h4>Parâmetros e desempenho</h4>
+            <p>A taxa depende da Ethernet e da rede TCP/IP, podendo ser 100 Mbps ou 1 Gbps, por exemplo. O segmento de
+                cobre Ethernet normalmente alcança 100 m; fibra permite maiores distâncias. TCP/IP não garante tempo
+                determinístico por si só.</p>
+            <p class="pir"><strong>Pirâmide da automação:</strong> níveis 2, 3 e 4.</p>
+            <figure><img src="img/modbus_tcp.jpg" alt="MODBUS TCP">
+                <figcaption>Cabo Ethernet com RJ45; Modbus TCP utiliza a infraestrutura Ethernet/TCP-IP.</figcaption>
+            </figure>
+        </section>
+    </main>
+    <footer>Pesquisa técnica • Curso Técnico em Cibersistemas • SENAI © ™</footer>
+</body>
+
+</html>

@@ -1,0 +1,105 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Seriais e barramentos | Redes Industriais e Protocolos</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+    <header>
+        <h1>Redes Industriais e Protocolos de Comunicação</h1>
+        <nav><a href="index.html">Início</a><a 
+                href="rede.html">Rede e meios</a><a
+                href="ethernet-industrial.html">Ethernet industrial</a><a 
+                href="seriais.html"class=ativo>Seriais e barramentos</a><a 
+                href="processo.html">Instrumentação</a><a 
+                href="campo.html">Dispositivos de campo</a><a 
+                href="integracao.html">Integração</a><a 
+                href="colaborativas.html">Redes colaborativas</a><a
+                href="comparacao.html">Comparação</a><a/nav>
+    </header>
+    <main>
+        <h2>Redes seriais e de barramento (RS‑485)</h2>
+        <section class="item">
+            <h3>MODBUS RTU</h3>
+            <p>É um protocolo serial industrial muito utilizado para comunicação entre CLPs, instrumentos, medidores e
+                dispositivos de campo.</p>
+            <h4>Estrutura física e cabeamento</h4>
+            <p>É frequentemente implementado sobre RS‑485, com par trançado, geralmente blindado, e bornes ou conectores
+                definidos pelo fabricante. A topologia recomendada é barramento, com derivações curtas e terminação nas
+                extremidades. Também pode existir implementação RS‑232 ponto a ponto.</p>
+            <h4>Interface elétrica e transmissão de sinais</h4>
+            <p>No RS‑485 utiliza sinalização diferencial em dois fios (A/B ou D+/D−, conforme fabricante). A alimentação
+                dos dispositivos normalmente é separada. Par trançado, terminação, polarização quando necessária e
+                aterramento adequado reduzem problemas de comunicação.</p>
+            <h4>Enlace e acesso ao meio (MAC)</h4>
+            <p>Opera normalmente em modelo mestre-escravo (ou cliente-servidor na terminologia atual): o mestre inicia
+                as solicitações e os escravos respondem. O quadro RTU contém endereço, código de função, dados e CRC de
+                16 bits. Apenas um mestre deve controlar o barramento na configuração tradicional.</p>
+            <h4>Parâmetros e desempenho</h4>
+            <p>Taxas comuns incluem 9.600 e 19.200 bit/s, mas a configuração pode variar. Em RS‑485, o comprimento pode
+                chegar a aproximadamente 1.200 m em condições adequadas, dependendo da taxa e do cabo. A comunicação é
+                sequencial e previsível, mas o tempo de atualização aumenta com o número de dispositivos.</p>
+            <p class="pir"><strong>Pirâmide da automação:</strong> níveis 1 e 2.</p>
+            <figure><img src="img/modbus_rtu.jpg" alt="MODBUS RTU">
+                <figcaption>Par trançado para comunicação serial, frequentemente em RS‑485.</figcaption>
+            </figure>
+        </section>
+        <section class="item">
+            <h3>PROFIBUS DP</h3>
+            <p>Rede de campo digital voltada à comunicação rápida entre controladores e dispositivos distribuídos, como
+                remotas de I/O, inversores e válvulas.</p>
+            <h4>Estrutura física e cabeamento</h4>
+            <p>A versão DP clássica utiliza cabo de par trançado blindado roxo, com conectores D‑Sub de 9 pinos ou
+                conectores industriais equivalentes. A topologia é barramento, com terminadores nas duas extremidades.
+            </p>
+            <h4>Interface elétrica e transmissão de sinais</h4>
+            <p>A camada física RS‑485 utiliza transmissão diferencial. A alimentação dos dispositivos normalmente é
+                separada da comunicação. Blindagem e aterramento corretos ajudam a proteger contra interferências.</p>
+            <h4>Enlace e acesso ao meio (MAC)</h4>
+            <p>Utiliza passagem de token entre mestres e comunicação mestre-escravo com dispositivos subordinados. Os
+                telegramas incluem delimitadores, endereçamento, controle, dados e verificação de erros.</p>
+            <h4>Parâmetros e desempenho</h4>
+            <p>Taxas típicas vão de 9,6 kbps até 12 Mbps. A distância por segmento diminui conforme aumenta a
+                velocidade; por exemplo, até cerca de 1.000 m em baixa velocidade e cerca de 100 m a 12 Mbps, com
+                repetidores para ampliar a rede. É adequado a ciclos de I/O previsíveis.</p>
+            <p class="pir"><strong>Pirâmide da automação:</strong> nível 1 e interface com nível 2.</p>
+            <figure><img src="" alt="PROFIBUS DP">
+                <figcaption>Cabo roxo e conector D‑Sub, característicos de instalações PROFIBUS DP.</figcaption>
+            </figure>
+        </section>
+        <section class="item">
+            <h3>CC-LINK</h3>
+            <p>É uma rede de comunicação industrial originalmente desenvolvida para conectar controladores, módulos de
+                I/O e equipamentos de automação. O CC-Link tradicional utiliza comunicação serial baseada em RS‑485; a
+                família CC-Link IE utiliza Ethernet industrial.</p>
+            <h4>Estrutura física e cabeamento</h4>
+            <p>O CC-Link tradicional utiliza cabo específico de par trançado blindado e conectores ou bornes definidos
+                pelos equipamentos. A topologia principal é barramento linear, com terminação nas extremidades. CC-Link
+                IE utiliza infraestrutura Ethernet.</p>
+            <h4>Interface elétrica e transmissão de sinais</h4>
+            <p>O CC-Link tradicional utiliza sinalização diferencial baseada em RS‑485. A alimentação dos dispositivos
+                normalmente é separada do cabo de comunicação. Par trançado, blindagem, aterramento e resistores de
+                terminação ajudam a reduzir ruídos.</p>
+            <h4>Enlace e acesso ao meio (MAC)</h4>
+            <p>A comunicação é organizada por uma estação mestre que controla a troca cíclica de dados com as estações
+                remotas. As mensagens incluem informações de controle, endereçamento, dados e verificação de erros. A
+                estrutura exata depende da versão.</p>
+            <h4>Parâmetros e desempenho</h4>
+            <p>No CC-Link tradicional, as taxas selecionáveis incluem 156 kbit/s, 625 kbit/s, 2,5 Mbit/s, 5 Mbit/s e 10
+                Mbit/s. Distâncias de referência: 1.200 m a 156 kbit/s; 900 m a 625 kbit/s; 400 m a 2,5 Mbit/s; 160 m a
+                5 Mbit/s; 100 m a 10 Mbit/s. O ciclo depende da configuração e quantidade de estações.</p>
+            <p class="pir"><strong>Pirâmide da automação:</strong> níveis 1 e 2.</p>
+            <figure><img src="img/cclink.jpg" alt="CC-LINK">
+                <figcaption>Exemplo de conector/cabo industrial; o CC-Link tradicional usa par trançado e a família IE
+                    usa Ethernet.</figcaption>
+            </figure>
+        </section>
+    </main>
+    <footer>Pesquisa técnica • Curso Técnico em Cibersistemas • SENAI © ™</footer>
+</body>
+
+</html>

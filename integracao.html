@@ -1,0 +1,80 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Integração | Redes Industriais e Protocolos</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+    <header>
+        <h1>Redes Industriais e Protocolos de Comunicação</h1>
+        <nav><a href="index.html">Início</a><a 
+                href="rede.html">Rede e meios</a><a
+                href="ethernet-industrial.html">Ethernet industrial</a><a 
+                href="seriais.html">Seriais e barramentos</a><a 
+                href="processo.html">Instrumentação</a><a 
+                href="campo.html">Dispositivos de campo</a><a 
+                href="integracao.html"class=ativo>Integração</a><a 
+                href="colaborativas.html">Redes colaborativas</a><a
+                href="comparacao.html">Comparação</a><a/nav>
+    </header>
+    <main>
+        <h2>Integração, supervisão e IIoT</h2>
+        <section class="item">
+            <h3>MQTT</h3>
+            <p>É um protocolo leve de mensagens no modelo publicação/assinatura (publish/subscribe), muito usado em
+                telemetria, IIoT e integração de dados.</p>
+            <h4>Estrutura física e cabeamento</h4>
+            <p>Não define meio físico próprio. Pode funcionar sobre Ethernet, fibra, Wi‑Fi ou redes celulares, desde que
+                haja conectividade IP. A topologia física depende da infraestrutura; logicamente, publicadores e
+                assinantes trocam mensagens por meio de um broker.</p>
+            <h4>Interface elétrica e transmissão de sinais</h4>
+            <p>Não define níveis elétricos, sinalização ou alimentação. Esses aspectos pertencem à rede subjacente. Pode
+                utilizar TLS para criptografia e autenticação, conforme a configuração.</p>
+            <h4>Enlace e acesso ao meio (MAC)</h4>
+            <p>O dispositivo publica mensagens em tópicos para um broker, que as encaminha aos assinantes. Possui níveis
+                de QoS 0 (no máximo uma vez), 1 (pelo menos uma vez) e 2 (exatamente uma vez, no escopo do protocolo). O
+                transporte MQTT tradicional utiliza TCP; também há especificações para outros transportes.</p>
+            <h4>Parâmetros e desempenho</h4>
+            <p>Não possui taxa ou distância próprias: dependem da rede IP, broker, tamanho das mensagens e qualidade do
+                enlace. É adequado para supervisão, telemetria e integração, mas não é determinístico para controle de
+                tempo crítico.</p>
+            <p class="pir"><strong>Pirâmide da automação:</strong> níveis 2, 3 e 4.</p>
+            <figure><img src="img/mqtt.jpg" alt="MQTT">
+                <figcaption>Switch Ethernet como exemplo de infraestrutura IP; MQTT não define cabo próprio.
+                </figcaption>
+            </figure>
+        </section>
+        <section class="item">
+            <h3>OPC UA</h3>
+            <p>É uma arquitetura de comunicação industrial que permite troca segura e estruturada de informações entre
+                equipamentos, sistemas de automação e aplicações empresariais.</p>
+            <h4>Estrutura física e cabeamento</h4>
+            <p>Não define um cabo ou conector exclusivo. Pode utilizar Ethernet em cobre, fibra, Wi‑Fi ou outras redes
+                IP. A topologia depende da infraestrutura. Suporta modelos Client-Server e PubSub.</p>
+            <h4>Interface elétrica e transmissão de sinais</h4>
+            <p>Não especifica níveis elétricos nem fornece alimentação. Esses aspectos são definidos pela rede
+                subjacente. Inclui recursos de segurança como autenticação, certificados, criptografia e controle de
+                acesso.</p>
+            <h4>Enlace e acesso ao meio (MAC)</h4>
+            <p>No modelo Client-Server, cliente e servidor trocam serviços e dados estruturados. No PubSub, produtores
+                distribuem mensagens a assinantes por transportes compatíveis, como UDP ou MQTT. A codificação e o
+                transporte dependem do perfil OPC UA utilizado.</p>
+            <h4>Parâmetros e desempenho</h4>
+            <p>Não possui taxa nem distância fixas: dependem da rede e do transporte. Client-Server sobre TCP não
+                garante determinismo. PubSub combinado com TSN e infraestrutura compatível pode oferecer comunicação
+                mais previsível.</p>
+            <p class="pir"><strong>Pirâmide da automação:</strong> níveis 2, 3 e 4.</p>
+            <figure><img src="img/opcua.jpg" alt="OPC UA">
+                <figcaption>Switch de rede como exemplo de infraestrutura IP; OPC UA não define cabo próprio.
+                </figcaption>
+            </figure>
+        </section>
+    </main>
+    <footer>Pesquisa técnica • Curso Técnico em Cibersistemas • SENAI © ™</footer>
+</body>
+
+</html>

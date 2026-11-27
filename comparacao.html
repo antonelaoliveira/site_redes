@@ -1,0 +1,182 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Comparação | Redes Industriais e Protocolos</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+    <header>
+        <h1>Redes Industriais e Protocolos de Comunicação</h1>
+        <nav><a href="index.html">Início</a><a 
+                href="rede.html">Rede e meios</a><a
+                href="ethernet-industrial.html">Ethernet industrial</a><a 
+                href="seriais.html">Seriais e barramentos</a><a 
+                href="processo.html">Instrumentação</a><a 
+                href="campo.html">Dispositivos de campo</a><a 
+                href="integracao.html">Integração</a><a 
+                href="colaborativas.html">Redes colaborativas</a><a
+                href="comparacao.html"class=ativo>Comparação</a><a/nav>
+    </header>
+    <main>
+        <h2>Comparação geral das tecnologias</h2>
+        <div class="tabela">
+            <table>
+                <thead>
+                    <tr>
+                        <th>Tecnologia</th>
+                        <th>Meio / base</th>
+                        <th>Uso mais comum</th>
+                        <th>Determinismo</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    <tr>
+                        <td>Ethernet</td>
+                        <td>Cobre / fibra</td>
+                        <td>Rede local e integração</td>
+                        <td>Não garantido no Ethernet comum</td>
+                    </tr>
+                    <tr>
+                        <td>Wi‑Fi</td>
+                        <td>Rádio</td>
+                        <td>Conectividade sem fio</td>
+                        <td>Não determinístico</td>
+                    </tr>
+                    <tr>
+                        <td>Fibra óptica</td>
+                        <td>Luz em fibra</td>
+                        <td>Enlaces imunes a EMI e longas distâncias</td>
+                        <td>Depende do protocolo</td>
+                    </tr>
+                    <tr>
+                        <td>PROFINET</td>
+                        <td>Ethernet</td>
+                        <td>Automação e I/O em tempo real</td>
+                        <td>RT/IRT conforme classe</td>
+                    </tr>
+                    <tr>
+                        <td>EtherNet/IP</td>
+                        <td>Ethernet + CIP</td>
+                        <td>Controle e dispositivos industriais</td>
+                        <td>Depende da configuração</td>
+                    </tr>
+                    <tr>
+                        <td>Modbus RTU</td>
+                        <td>Serial RS‑485/RS‑232</td>
+                        <td>Instrumentos e CLPs</td>
+                        <td>Consulta sequencial</td>
+                    </tr>
+                    <tr>
+                        <td>PROFIBUS DP</td>
+                        <td>RS‑485</td>
+                        <td>I/O distribuída e acionamentos</td>
+                        <td>Cíclico e previsível</td>
+                    </tr>
+                    <tr>
+                        <td>PROFIBUS PA</td>
+                        <td>MBP</td>
+                        <td>Instrumentação de processo</td>
+                        <td>Cíclico programado</td>
+                    </tr>
+                    <tr>
+                        <td>HART</td>
+                        <td>4–20 mA + FSK</td>
+                        <td>Configuração e diagnóstico</td>
+                        <td>Não voltado a controle rápido</td>
+                    </tr>
+                    <tr>
+                        <td>FOUNDATION Fieldbus</td>
+                        <td>H1: MBP / HSE: Ethernet</td>
+                        <td>Controle de processo</td>
+                        <td>H1 programado</td>
+                    </tr>
+                    <tr>
+                        <td>AS‑i</td>
+                        <td>Cabo plano de 2 fios</td>
+                        <td>Sensores e atuadores simples</td>
+                        <td>Ciclo controlado pelo mestre</td>
+                    </tr>
+                    <tr>
+                        <td>IO‑Link</td>
+                        <td>Ponto a ponto 24 V</td>
+                        <td>Sensores e atuadores inteligentes</td>
+                        <td>Cíclico por porta</td>
+                    </tr>
+                    <tr>
+                        <td>DeviceNet</td>
+                        <td>CAN</td>
+                        <td>Dispositivos de campo</td>
+                        <td>Prioridade CAN</td>
+                    </tr>
+                    <tr>
+                        <td>EtherCAT</td>
+                        <td>Ethernet</td>
+                        <td>Movimento e sincronismo</td>
+                        <td>Alta previsibilidade</td>
+                    </tr>
+                    <tr>
+                        <td>Modbus TCP</td>
+                        <td>Ethernet TCP/IP</td>
+                        <td>Integração entre equipamentos</td>
+                        <td>Não garantido por TCP/IP</td>
+                    </tr>
+                    <tr>
+                        <td>CANopen</td>
+                        <td>CAN</td>
+                        <td>Máquinas e acionamentos</td>
+                        <td>Prioridade por identificador</td>
+                    </tr>
+                    <tr>
+                        <td>MQTT</td>
+                        <td>TCP/IP normalmente</td>
+                        <td>IIoT e telemetria</td>
+                        <td>Não determinístico</td>
+                    </tr>
+                    <tr>
+                        <td>OPC UA</td>
+                        <td>Vários transportes</td>
+                        <td>Integração e dados estruturados</td>
+                        <td>Depende do transporte</td>
+                    </tr>
+                    <tr>
+                        <td>CC-Link</td>
+                        <td>RS‑485; IE usa Ethernet</td>
+                        <td>I/O e controle industrial</td>
+                        <td>Cíclico organizado pelo mestre</td>
+                    </tr>
+                </tbody>
+            </table>
+        </div>
+        <section class="item">
+            <h3>Diferenças importantes</h3>
+            <ul>
+                <li>Ethernet é uma tecnologia de rede; fibra óptica é um meio físico que pode transportar Ethernet e
+                    outros protocolos.</li>
+                <li>PROFINET e EtherNet/IP são protocolos industriais que utilizam Ethernet, mas organizam a comunicação
+                    de maneiras diferentes.</li>
+                <li>Modbus RTU é normalmente serial; Modbus TCP utiliza Ethernet/TCP-IP.</li>
+                <li>PROFIBUS DP é voltado à comunicação rápida de dispositivos; PROFIBUS PA atende instrumentação de
+                    processo e pode alimentar instrumentos pelo barramento.</li>
+                <li>HART mantém o sinal analógico 4–20 mA e acrescenta comunicação digital FSK.</li>
+                <li>IO-Link é ponto a ponto, enquanto AS‑i é uma rede de barramento para vários dispositivos.</li>
+                <li>MQTT e OPC UA são importantes na integração e no intercâmbio de dados, mas não substituem
+                    automaticamente redes determinísticas de controle de máquina.</li>
+            </ul>
+        </section>
+        <section class="item">
+            <h3>Conclusão</h3>
+            <p>As redes industriais possuem características diferentes e devem ser escolhidas conforme a necessidade do
+                processo. Tecnologias como PROFINET, EtherCAT e PROFIBUS são aplicadas ao controle industrial; HART,
+                PROFIBUS PA e FOUNDATION Fieldbus são comuns na instrumentação de processos; IO-Link e AS‑i facilitam a
+                conexão de dispositivos de campo; MQTT e OPC UA contribuem para integração, supervisão e IIoT. A escolha
+                correta exige considerar desempenho, distância, ambiente, compatibilidade e requisitos de segurança.</p>
+        </section>
+    </main>
+    <footer>Pesquisa técnica • Curso Técnico em Cibersistemas • SENAI © ™</footer>
+</body>
+
+</html>

@@ -1,0 +1,105 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Instrumentação de processo | Redes Industriais e Protocolos</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+    <header>
+        <h1>Redes Industriais e Protocolos de Comunicação</h1>
+        <nav><a href="index.html">Início</a><a 
+                href="rede.html">Rede e meios</a><a
+                href="ethernet-industrial.html">Ethernet industrial</a><a 
+                href="seriais.html">Seriais e barramentos</a><a 
+                href="processo.html"class=ativo>Instrumentação</a><a 
+                href="campo.html">Dispositivos de campo</a><a 
+                href="integracao.html">Integração</a><a 
+                href="colaborativas.html">Redes colaborativas</a><a
+                href="comparacao.html">Comparação</a><a/nav>
+    </header>
+    <main>
+        <h2>Instrumentação de processo</h2>
+        <section class="item">
+            <h3>PROFIBUS PA</h3>
+            <p>É uma rede de campo voltada à instrumentação de processo, permitindo comunicação digital com
+                transmissores e outros instrumentos.</p>
+            <h4>Estrutura física e cabeamento</h4>
+            <p>Utiliza cabo de par trançado blindado e a camada física MBP (Manchester Bus Powered). A topologia pode
+                ser barramento ou árvore, com acopladores e terminadores apropriados.</p>
+            <h4>Interface elétrica e transmissão de sinais</h4>
+            <p>Os dados são codificados por Manchester e a alimentação pode ser fornecida pelo próprio barramento,
+                permitindo alimentar instrumentos compatíveis. Em áreas classificadas, fontes, barreiras e segmentos
+                devem respeitar os requisitos de segurança intrínseca aplicáveis.</p>
+            <h4>Enlace e acesso ao meio (MAC)</h4>
+            <p>A comunicação segue a arquitetura PROFIBUS, com mestre e dispositivos de campo. O mestre organiza a troca
+                cíclica e acíclica de dados. Os telegramas incluem endereçamento, controle, dados e verificação de
+                erros.</p>
+            <h4>Parâmetros e desempenho</h4>
+            <p>A taxa de transmissão é fixa em 31,25 kbit/s. A distância depende da topologia, cabo, número de
+                dispositivos e condições de alimentação; segmentos podem atingir centenas de metros e, em projetos
+                adequados, aproximadamente 1.900 m. É voltado a processos, não a controle de movimento rápido.</p>
+            <p class="pir"><strong>Pirâmide da automação:</strong> nível 1.</p>
+            <figure><img src="img/profibus_pa.jpg" alt="PROFIBUS PA">
+                <figcaption>Exemplo de conexão industrial para instrumentação de campo.</figcaption>
+            </figure>
+        </section>
+        <section class="item">
+            <h3>HART</h3>
+            <p>É um protocolo de comunicação para instrumentos inteligentes de processo. Permite transmitir dados
+                digitais sobre o mesmo circuito de corrente 4–20 mA.</p>
+            <h4>Estrutura física e cabeamento</h4>
+            <p>Utiliza o cabeamento do circuito de instrumentação 4–20 mA, normalmente par trançado. Pode operar ponto a
+                ponto ou em modo multidrop, conforme a aplicação e os instrumentos.</p>
+            <h4>Interface elétrica e transmissão de sinais</h4>
+            <p>Sobrepõe um sinal digital FSK (Bell 202) ao sinal analógico 4–20 mA, sem alterar significativamente o
+                valor médio da corrente. A alimentação costuma vir do circuito de instrumentação, conforme o projeto. A
+                resistência e a capacitância do circuito precisam respeitar os limites do protocolo.</p>
+            <h4>Enlace e acesso ao meio (MAC)</h4>
+            <p>Na comunicação tradicional, o mestre inicia as transações e o instrumento responde. O quadro inclui
+                preâmbulo, delimitadores, endereço, comando, contagem, dados e checksum. Existem comandos universais,
+                comuns e específicos do fabricante.</p>
+            <h4>Parâmetros e desempenho</h4>
+            <p>A taxa digital clássica é 1.200 bit/s. O alcance depende da resistência, capacitância, cabo e alimentação
+                do circuito 4–20 mA; não há uma distância única válida para todas as instalações. É mais indicado para
+                configuração e diagnóstico do que para controle rápido.</p>
+            <p class="pir"><strong>Pirâmide da automação:</strong> nível 1.</p>
+            <figure><img src="img/hart.jpg" alt="HART">
+                <figcaption>Transmissor de processo; HART transmite dados digitais sobre o circuito 4–20 mA.
+                </figcaption>
+            </figure>
+        </section>
+        <section class="item">
+            <h3>FOUNDATION FIELDBUS H1 E HSE</h3>
+            <p>É uma família de protocolos para automação de processos. H1 conecta instrumentos de campo; HSE utiliza
+                Ethernet de alta velocidade para integração entre subsistemas.</p>
+            <h4>Estrutura física e cabeamento</h4>
+            <p>H1 usa par trançado blindado em barramento ou árvore, com terminadores. HSE utiliza infraestrutura
+                Ethernet, com cobre ou fibra, switches e conectores correspondentes.</p>
+            <h4>Interface elétrica e transmissão de sinais</h4>
+            <p>H1 utiliza a camada física MBP a 31,25 kbit/s, podendo transmitir dados e alimentar instrumentos pelo
+                mesmo par. HSE utiliza sinais Ethernet e não fornece alimentação obrigatória pelo cabo de dados. Em
+                áreas classificadas, H1 exige projeto de alimentação e proteção compatível.</p>
+            <h4>Enlace e acesso ao meio (MAC)</h4>
+            <p>H1 utiliza escalonamento de comunicação pelo Link Active Scheduler (LAS), que organiza comunicações
+                programadas e não programadas. HSE utiliza Ethernet e os mecanismos de comunicação definidos pela
+                arquitetura Fieldbus.</p>
+            <h4>Parâmetros e desempenho</h4>
+            <p>H1 opera a 31,25 kbit/s e a distância depende de cabo, alimentação, topologia e número de instrumentos.
+                HSE utiliza Ethernet, tipicamente 100 Mbps ou mais, conforme a infraestrutura. H1 permite comunicação
+                determinística programada; HSE depende da rede e dos serviços usados.</p>
+            <p class="pir"><strong>Pirâmide da automação:</strong> H1 no nível 1; HSE na integração entre níveis 1 e 2.
+            </p>
+            <figure><img src="img/foundation.jpg" alt="FOUNDATION FIELDBUS H1 E HSE">
+                <figcaption>Exemplo de instrumento e caixa de conexão; H1 usa barramento e HSE usa Ethernet.
+                </figcaption>
+            </figure>
+        </section>
+    </main>
+    <footer>Pesquisa técnica • Curso Técnico em Cibersistemas • SENAI © ™</footer>
+</body>
+
+</html>

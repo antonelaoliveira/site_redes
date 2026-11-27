@@ -1,0 +1,112 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Rede e meios | Redes Industriais e Protocolos</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+    <header>
+        <h1>Redes Industriais e Protocolos de Comunicação</h1>
+        <nav><a href="index.html">Início</a><a 
+                href="rede.html"class=ativo>Rede e meios</a><a
+                href="ethernet-industrial.html">Ethernet industrial</a><a 
+                href="seriais.html">Seriais e barramentos</a><a 
+                href="processo.html">Instrumentação</a><a 
+                href="campo.html">Dispositivos de campo</a><a 
+                href="integracao.html">Integração</a><a 
+                href="colaborativas.html">Redes colaborativas</a><a
+                href="comparacao.html">Comparação</a><a/nav>
+    </header>
+    <main>
+        <h2> Redes e meios de comunicação</h2>
+        <section class="item">
+            <h3>ETHERNET (IEEE 802.3)</h3>
+            <p>É uma família de tecnologias de rede local cabeada usada para interligar computadores, controladores,
+                switches e equipamentos industriais.</p>
+            <h4>Estrutura física e cabeamento</h4>
+            <p>Utiliza cabos de cobre de pares trançados (como Cat 5e/Cat 6) ou fibra óptica, conforme a aplicação.
+                Conectores comuns: RJ45/8P8C em cobre e LC ou SC em fibra. As topologias físicas mais comuns são
+                estrela, com switches, e ponto a ponto; barramentos coaxiais pertencem a versões antigas.</p>
+            <h4>Interface elétrica e transmissão de sinais</h4>
+            <p>Em cobre, transmite dados por sinais diferenciais nos pares do cabo; em fibra, utiliza pulsos de luz. A
+                alimentação não faz parte obrigatória do Ethernet, mas pode ser fornecida por PoE em padrões
+                compatíveis. Par trançado, blindagem quando especificada, aterramento correto e separação de cabos de
+                potência ajudam a reduzir interferências.</p>
+            <h4>Enlace e acesso ao meio (MAC)</h4>
+            <p>Cada interface possui endereço MAC. O quadro Ethernet inclui endereços MAC de origem e destino, campo de
+                tipo/comprimento, dados e FCS para detecção de erros por CRC. CSMA/CD era usado em Ethernet
+                compartilhada half-duplex; em redes modernas com switches e full-duplex, não há colisões e esse
+                mecanismo não é utilizado.</p>
+            <h4>Parâmetros e desempenho</h4>
+            <p>As taxas variam de 10 Mbps a centenas de Gbps, conforme o padrão. Em cobre, o canal típico de par
+                trançado alcança até 100 m; fibra pode alcançar distâncias maiores, conforme tipo e transceptor.
+                Ethernet comum não garante, por si só, determinismo industrial; versões e mecanismos industriais
+                específicos podem melhorar a previsibilidade.</p>
+            <p class="pir"><strong>Pirâmide da automação:</strong> níveis 2, 3 e 4, podendo também interligar
+                dispositivos do nível 1.</p>
+            <figure><img src="img/ethernet.jpg" alt="ETHERNET (IEEE 802.3)">
+                <figcaption>Cabo de par trançado com conector RJ45, usado em redes cabeadas.</figcaption>
+            </figure>
+        </section>
+        <section class="item">
+            <h3>WI‑FI (IEEE 802.11)</h3>
+            <p>É uma tecnologia de rede local sem fio que permite conectar computadores, tablets, IHMs e equipamentos
+                compatíveis sem cabeamento de dados.</p>
+            <h4>Estrutura física e cabeamento</h4>
+            <p>A comunicação ocorre por ondas de rádio, usando pontos de acesso e antenas. O ponto de acesso costuma
+                conectar-se à rede cabeada por Ethernet, normalmente com RJ45. A topologia lógica é de infraestrutura
+                (estações associadas a um ponto de acesso) ou, em alguns modos, comunicação direta entre estações.</p>
+            <h4>Interface elétrica e transmissão de sinais</h4>
+            <p>Utiliza radiofrequência em bandas como 2,4 GHz, 5 GHz e, nas gerações compatíveis, 6 GHz. Os dados são
+                modulados em ondas eletromagnéticas. O Wi‑Fi não fornece alimentação pelo sinal de rádio; pontos de
+                acesso podem receber energia por fonte ou PoE. Interferência, obstáculos, distância e congestionamento
+                afetam a qualidade.</p>
+            <h4>Enlace e acesso ao meio (MAC)</h4>
+            <p>Emprega CSMA/CA: os dispositivos verificam se o canal está livre e usam mecanismos para reduzir colisões.
+                Os quadros 802.11 incluem campos de controle, endereços, dados e verificação de integridade. Segurança
+                pode incluir WPA2 ou WPA3, conforme os equipamentos.</p>
+            <h4>Parâmetros e desempenho</h4>
+            <p>A velocidade depende da geração (por exemplo, 802.11n/ac/ax), largura de canal, número de antenas e
+                condições de rádio. Não há distância máxima universal: cobertura depende do ambiente e da potência
+                permitida. A latência e o acesso ao meio são variáveis, portanto Wi‑Fi comum não é determinístico.</p>
+            <p class="pir"><strong>Pirâmide da automação:</strong> principalmente níveis 2 a 4; aplicações no nível 1
+                exigem projeto e validação específicos.</p>
+            <figure><img src="img/wifi.jpg" alt="WI‑FI (IEEE 802.11)">
+                <figcaption>Ponto de acesso e antenas para comunicação por ondas de rádio.</figcaption>
+            </figure>
+        </section>
+        <section class="item">
+            <h3>FIBRA ÓPTICA — MULTIMODO E MONOMODO</h3>
+            <p>É um meio físico que transmite dados por luz dentro de fibras de vidro ou plástico. É muito usado em
+                enlaces de longa distância, altas taxas e ambientes com forte interferência eletromagnética.</p>
+            <h4>Estrutura física e cabeamento</h4>
+            <p>A fibra multimodo possui núcleo maior e permite vários modos de propagação; é comum em enlaces de
+                edifícios e distâncias menores. A monomodo possui núcleo menor e é indicada para maiores distâncias.
+                Conectores comuns: LC, SC e ST. Pode ser instalada em estrela, anel ou ponto a ponto, conforme os
+                equipamentos.</p>
+            <h4>Interface elétrica e transmissão de sinais</h4>
+            <p>A transmissão no cabo é óptica, feita por LEDs ou lasers e receptores fotossensíveis. O equipamento
+                converte sinais elétricos em ópticos e vice-versa. A fibra é imune a interferência eletromagnética e não
+                conduz corrente; portanto, não fornece alimentação elétrica aos dispositivos.</p>
+            <h4>Enlace e acesso ao meio (MAC)</h4>
+            <p>A fibra é um meio físico, não um protocolo MAC. O acesso ao meio e o formato dos quadros são definidos
+                pela tecnologia usada sobre ela, como Ethernet. Em Ethernet, aplicam-se endereços MAC e FCS/CRC.</p>
+            <h4>Parâmetros e desempenho</h4>
+            <p>A taxa e a distância dependem do tipo de fibra, comprimento de onda e transceptores. Multimodo costuma
+                atender enlaces de centenas de metros; monomodo pode atender quilômetros ou dezenas de quilômetros com
+                equipamentos adequados. A fibra, isoladamente, não garante determinismo: isso depende do protocolo que
+                utiliza o enlace.</p>
+            <p class="pir"><strong>Pirâmide da automação:</strong> pode interligar níveis 1 a 4.</p>
+            <figure><img src="img/fibra.jpg" alt="FIBRA ÓPTICA — MULTIMODO E MONOMODO">
+                <figcaption>Exemplo de cabo óptico e conector; a fibra pode ser multimodo ou monomodo.</figcaption>
+            </figure>
+        </section>
+    </main>
+    <footer>Pesquisa técnica • Curso Técnico em Cibersistemas • SENAI © ™</footer>
+</body>
+
+</html>

@@ -1,0 +1,127 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Dispositivos de campo | Redes Industriais e Protocolos</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+    <header>
+        <h1>Redes Industriais e Protocolos de Comunicação</h1>
+        <nav><a href="index.html">Início</a><a 
+                href="rede.html">Rede e meios</a><a
+                href="ethernet-industrial.html">Ethernet industrial</a><a 
+                href="seriais.html">Seriais e barramentos</a><a 
+                href="processo.html">Instrumentação</a><a 
+                href="campo.html" class=ativo >Dispositivos de campo</a><a 
+                href="integracao.html">Integração</a><a 
+                href="colaborativas.html">Redes colaborativas</a><a
+                href="comparacao.html">Comparação</a><a/nav>
+        
+    </header>
+    <main>
+        <h2>Sensores, atuadores e dispositivos de campo</h2>
+        <section class="item">
+            <h3>AS‑I (AS‑INTERFACE)</h3>
+            <p>É uma rede simples para conectar sensores e atuadores binários e alguns dispositivos inteligentes,
+                reduzindo a quantidade de cabos individuais.</p>
+            <h4>Estrutura física e cabeamento</h4>
+            <p>Utiliza cabo plano amarelo característico, com perfuração por conectores especiais que fazem contato com
+                os condutores. A topologia é flexível, permitindo linha, árvore e estrela dentro dos limites do sistema.    
+            </p>
+            <h4>Interface elétrica e transmissão de sinais</h4>
+            <p>Utiliza sinalização específica sobre o cabo de dois condutores. O mesmo cabo pode transportar comunicação
+                e alimentação para dispositivos compatíveis; atuadores com maior consumo podem exigir alimentação
+                auxiliar. A instalação deve respeitar polaridade e especificações do cabo.</p>
+            <h4>Enlace e acesso ao meio (MAC)</h4>
+            <p>O mestre consulta os escravos em sequência, controlando o ciclo de comunicação. Os telegramas são curtos
+                e incluem endereço, bits de dados e mecanismos de verificação.</p>
+            <h4>Parâmetros e desempenho</h4>
+            <p>A taxa clássica é de 167 kbit/s. A distância de um segmento padrão é de até 100 m, podendo ser ampliada
+                com repetidores ou extensores conforme a versão e o projeto. O ciclo depende da quantidade de escravos.
+            </p>
+            <p class="pir"><strong>Pirâmide da automação:</strong> nível 1.</p>
+            <figure><img src="img/asi.jpg" alt="AS‑I (AS‑INTERFACE)">
+                <figcaption>Cabo amarelo ilustrativo, característico da rede AS‑Interface.</figcaption>
+            </figure>
+        </section>
+        <section class="item">
+            <h3>IO‑LINK</h3>
+            <p>É uma tecnologia de comunicação ponto a ponto para conectar sensores e atuadores inteligentes a mestres
+                IO-Link. Não é uma rede de campo baseada em barramento compartilhado.</p>
+            <h4>Estrutura física e cabeamento</h4>
+            <p>Utiliza cabos comuns de três ou cinco condutores, normalmente não blindados, e conectores M5, M8 ou M12.
+                A topologia é ponto a ponto entre cada dispositivo e uma porta do mestre.</p>
+            <h4>Interface elétrica e transmissão de sinais</h4>
+            <p>Usa níveis elétricos de 24 Vcc e comunicação serial no condutor C/Q, mantendo alimentação e sinal no
+                mesmo cabo. A alimentação do dispositivo é fornecida pelo mestre, respeitando a corrente permitida por
+                porta.</p>
+            <h4>Enlace e acesso ao meio (MAC)</h4>
+            <p>A comunicação é mestre-dispositivo: o mestre inicia a troca cíclica de dados de processo e permite acesso
+                acíclico a parâmetros e diagnósticos. Os dados são organizados em quadros específicos do IO-Link.</p>
+            <h4>Parâmetros e desempenho</h4>
+            <p>Taxas COM1 4,8 kbit/s, COM2 38,4 kbit/s e COM3 230,4 kbit/s. O comprimento máximo padrão do cabo é 20 m
+                por conexão. O tempo de ciclo depende da taxa e do tamanho dos dados.</p>
+            <p class="pir"><strong>Pirâmide da automação:</strong> nível 1.</p>
+            <figure><img src="img/iolink.jpg" alt="IO‑LINK">
+                <figcaption>Cabo/conector industrial para ligação ponto a ponto entre sensor e mestre IO‑Link.
+                </figcaption>
+            </figure>
+        </section>
+        <section class="item">
+            <h3>DEVICENET</h3>
+            <p>É uma rede industrial baseada em CAN, utilizada para conectar sensores, atuadores, partidas de motor,
+                módulos de I/O e outros dispositivos.</p>
+            <h4>Estrutura física e cabeamento</h4>
+            <p>Utiliza cabo tronco e derivações, com versões de cabo grosso, fino e plano. Conectores comuns incluem
+                conectores selados industriais e bornes. A topologia é barramento linear, com terminadores nas
+                extremidades.</p>
+            <h4>Interface elétrica e transmissão de sinais</h4>
+            <p>Baseia-se na camada física CAN, com sinalização diferencial CAN_H e CAN_L. O cabo também pode transportar
+                alimentação de 24 Vcc para dispositivos, respeitando limites de corrente e queda de tensão. Blindagem e
+                aterramento são importantes.</p>
+            <h4>Enlace e acesso ao meio (MAC)</h4>
+            <p>Utiliza arbitragem não destrutiva do CAN, na qual o identificador de maior prioridade vence o acesso ao
+                barramento. O quadro CAN contém identificador, controle, dados e CRC, entre outros campos.</p>
+            <h4>Parâmetros e desempenho</h4>
+            <p>Taxas típicas: 125, 250 e 500 kbit/s. O comprimento máximo depende da taxa e do tipo de cabo; valores de
+                referência comuns são 500 m a 125 kbit/s, 250 m a 250 kbit/s e 100 m a 500 kbit/s. A prioridade por
+                identificador favorece mensagens críticas.</p>
+            <p class="pir"><strong>Pirâmide da automação:</strong> nível 1.</p>
+            <figure><img src="img/devicenet.jpg" alt="DEVICENET">
+                <figcaption>Exemplo de cabo industrial e conector para rede baseada em CAN.</figcaption>
+            </figure>
+        </section>
+        <section class="item">
+            <h3>CANOPEN</h3>
+            <p>É um protocolo de comunicação de alto nível baseado no barramento CAN, usado em máquinas, acionamentos,
+                sensores e sistemas embarcados.</p>
+            <h4>Estrutura física e cabeamento</h4>
+            <p>Utiliza a camada física CAN, geralmente par trançado com CAN_H e CAN_L. Conectores podem ser DB9, M12 ou
+                bornes, conforme o equipamento. A topologia recomendada é barramento linear, com terminadores nas
+                extremidades.</p>
+            <h4>Interface elétrica e transmissão de sinais</h4>
+            <p>Utiliza sinalização diferencial, resistente a ruídos. A alimentação dos dispositivos normalmente é
+                externa ao par de comunicação, embora cabos possam incluir condutores adicionais de alimentação.
+                Terminação adequada e derivações curtas são essenciais.</p>
+            <h4>Enlace e acesso ao meio (MAC)</h4>
+            <p>O CAN utiliza arbitragem por identificador, com prioridade para mensagens de maior prioridade sem
+                destruir o quadro vencedor. O CANopen acrescenta objetos e serviços, como PDO para dados de processo e
+                SDO para configuração. O quadro CAN inclui identificador, dados e CRC.</p>
+            <h4>Parâmetros e desempenho</h4>
+            <p>Taxas usuais vão de 10 kbit/s a 1 Mbit/s. Como referência, a CiA indica cerca de 1.000 m a 50 kbit/s, 500
+                m a 125 kbit/s, 100 m a 500 kbit/s e 25 m a 1 Mbit/s; o valor real depende do cabo e da instalação. A
+                arbitragem por prioridade permite comportamento previsível sob carga controlada.</p>
+            <p class="pir"><strong>Pirâmide da automação:</strong> nível 1 e, em algumas aplicações, nível 2.</p>
+            <figure><img src="img/canopen.jpg" alt="CANOPEN">
+                <figcaption>Exemplo de conector D‑Sub usado em algumas ligações CAN/CANopen.</figcaption>
+            </figure>
+        </section>
+    </main>
+    <footer>Pesquisa técnica • Curso Técnico em Cibersistemas • SENAI © ™</footer>
+</body>
+
+</html>
