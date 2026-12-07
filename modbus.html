@@ -1,0 +1,285 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Modbus RTU | Redes Industriais e Protocolos</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+    <header>
+        <h1>Redes Industriais e Protocolos de Comunicação</h1>
+        <nav><a href="index.html">Início</a><a
+                href="rede.html">Rede e meios</a><a
+                href="ethernet-industrial.html">Ethernet industrial</a><a
+                href="seriais.html">Seriais e barramentos</a><a
+                href="processo.html">Instrumentação</a><a
+                href="campo.html">Dispositivos de campo</a><a
+                href="integracao.html">Integração</a><a
+                href="colaborativas.html">Redes colaborativas</a><a
+                href="./modbus.html"class=ativo>Modbus-rtu</a><a
+                href="comparacao.html">Comparação</a></nav>
+    </header>
+    <main>
+        <h2>Modbus RTU e comparativo com Modbus ASCII</h2>
+        <section class="item">
+            <h3>MODBUS RTU</h3>
+            <p>É um protocolo serial mestre-escravo, aberto e muito usado para ligar instrumentos, inversores, medidores
+                e CLPs. Usa codificação binária e, no meio físico, normalmente o padrão RS‑485.</p>
+            <h4>Estrutura física e cabeamento</h4>
+            <p>Utiliza cabo de par trançado blindado (STP) com impedância característica nominal de 120 Ω, em geral
+                AWG 24, com um terceiro condutor de referência (GND). Os conectores mais comuns são bornes de rosca ou
+                mola de 2 ou 3 vias (A, B e GND), D‑Sub 9 pinos (pino 3 = D1/B, pino 8 = D0/A, pino 5 = comum) e RJ45
+                (pino 4 = D1/B, pino 5 = D0/A, pino 8 = comum). A identificação A/B varia entre fabricantes e deve ser
+                conferida no manual.</p>
+            <p>A topologia é barramento linear multiponto (daisy‑chain), sem estrela e com derivações (stubs) o mais
+                curtas possível. No RS‑232 a ligação é ponto a ponto. Um segmento RS‑485 suporta 32 cargas unitárias sem
+                repetidores; o protocolo endereça até 247 escravos, o que exige repetidores ou transceptores de baixa
+                carga.</p>
+            <h4>Interface elétrica e transmissão de sinais</h4>
+            <p>No RS‑485 a informação é a diferença de tensão entre as linhas A (D‑) e B (D+), em half‑duplex a 2 fios,
+                o que cancela o ruído comum às duas linhas. No RS‑232 os níveis são referenciados ao terra (cerca de ±3
+                a ±15 V), mais sensíveis a ruído e com alcance menor.</p>
+            <p>Resistores de terminação de 120 Ω ficam entre A e B somente nas duas extremidades, evitando reflexões. Os
+                resistores de polarização (bias/fail‑safe) são ligados em um único ponto, normalmente no mestre, para
+                garantir nível lógico definido quando o barramento está ocioso (idle).</p>
+            <p>O Modbus RTU padrão não transporta alimentação pelo par de dados: cada nó de campo precisa de fonte
+                própria. A blindagem deve ser aterrada em um único ponto para evitar laços de terra, e a isolação
+                galvânica e o afastamento de cabos de potência reduzem a interferência eletromagnética (EMI).</p>
+            <h4>Enlace e acesso ao meio (MAC)</h4>
+            <p>A arquitetura é mestre-escravo (cliente-servidor): só o mestre inicia a comunicação. Cada escravo tem
+                endereço de 1 a 247; o endereço 0 é broadcast, em que todos executam o comando e nenhum responde.</p>
+            <p>O quadro é binário puro e delimitado por silêncio no barramento: um intervalo de 3,5 tempos de caractere
+                (t3,5) marca início e fim, e uma pausa maior que 1,5 tempo de caractere (t1,5) entre bytes invalida o
+                quadro. Acima de 19.200 bps os valores fixos são 1,75 ms e 750 µs.</p>
+            <p>O quadro (ADU) tem: endereço do escravo (1 byte), código de função (1 byte), dados (N bytes) e CRC‑16
+                (2 bytes). O CRC usa valor inicial 0xFFFF e polinômio 0xA001, e é enviado em little‑endian (byte menos
+                significativo primeiro). O tamanho máximo da ADU é 256 bytes.</p>
+            <h4>Modelo de dados, registradores e funções</h4>
+            <div class="tabela">
+                <table>
+                    <thead>
+                        <tr>
+                    <th>Tipo</th>
+                    <th>Tamanho</th>
+                    <th>Acesso</th>
+                    <th>Endereço lógico</th>
+                </tr>
+                    </thead>
+                    <tbody>
+                        <tr>
+                    <td>Coils</td>
+                    <td>1 bit</td>
+                    <td>Leitura e escrita</td>
+                    <td>00001–09999</td>
+                </tr>
+                        <tr>
+                    <td>Discrete Inputs</td>
+                    <td>1 bit</td>
+                    <td>Somente leitura</td>
+                    <td>10001–19999</td>
+                </tr>
+                        <tr>
+                    <td>Input Registers</td>
+                    <td>16 bits</td>
+                    <td>Somente leitura</td>
+                    <td>30001–39999</td>
+                </tr>
+                        <tr>
+                    <td>Holding Registers</td>
+                    <td>16 bits</td>
+                    <td>Leitura e escrita</td>
+                    <td>40001–49999</td>
+                </tr>
+                    </tbody>
+                </table>
+                </div>
+            <p>O endereço no protocolo começa em 0, enquanto a documentação usa numeração a partir de 1: o Holding
+                Register 40001 é enviado como 0x0000. Valores de 32 bits (inteiros longos ou ponto flutuante IEEE 754)
+                ocupam dois registradores consecutivos, e a ordem dos bytes e das palavras (endianness e word swap)
+                varia por fabricante.</p>
+            <p>Funções de leitura: 0x01 (Read Coils), 0x02 (Read Discrete Inputs), 0x03 (Read Holding Registers) e 0x04
+                (Read Input Registers). Funções de escrita: 0x05 (Write Single Coil), 0x06 (Write Single Register), 0x0F
+                (Write Multiple Coils) e 0x10 (Write Multiple Registers).</p>
+            <p>Quando o escravo não consegue atender, responde com o código de função somado a 0x80 (por exemplo, 0x83
+                para um erro na função 0x03) e um código de exceção: 01 função ilegal, 02 endereço de dados ilegal, 03
+                valor de dados ilegal e 04 falha no dispositivo escravo.</p>
+            <h4>Parâmetros e desempenho</h4>
+            <p>A UART usa 8 bits de dados, paridade Even, Odd ou None e 1 ou 2 stop bits (sem paridade, usa‑se 2 stop
+                bits). As taxas vão de 9.600 a 115.200 bps, e a especificação indica 19.200 bps com paridade Even como
+                padrão. Quanto maior a taxa, menor o alcance: o RS‑485 chega a cerca de 1.200 m em taxas baixas.</p>
+            <p>O comportamento é determinístico, controlado pelo ciclo de varredura (polling) do mestre. Como exemplo, a
+                9.600 bps, a leitura de 2 registradores (8 bytes de requisição e 9 de resposta, 11 bits por byte) leva
+                cerca de 28 ms por escravo, sem contar o processamento dele. Timeouts e retries de um escravo que não
+                responde aumentam o ciclo de toda a rede.</p>
+            <h4>Segurança cibernética</h4>
+            <p>O Modbus RTU não tem autenticação nem criptografia: qualquer dispositivo ligado ao barramento pode enviar
+                comandos aceitos pelos escravos. O risco cresce em barramentos fisicamente expostos e em gateways
+                serial‑Ethernet. As principais medidas são controle de acesso físico (painéis trancados e eletrodutos),
+                gateways atrás de firewall com lista de origens permitidas e bloqueio de funções de escrita quando não
+                forem necessárias, segmentação da rede, VPN para acesso remoto e monitoramento do tráfego.</p>
+            <p class="pir"><strong>Pirâmide da automação:</strong> nível 1 (campo) e controle.</p>
+            <figure><img src="img/modbus-rtu.jpg" alt="MODBUS RTU">
+                <figcaption>Cabo de par trançado blindado e conector usados em redes Modbus RTU sobre RS‑485.
+                </figcaption>
+            </figure>
+        </section>
+        <section class="item">
+            <h3>MODBUS ASCII</h3>
+            <p>É o modo alternativo do Modbus serial, em que cada byte da mensagem é enviado como dois caracteres ASCII
+                hexadecimais legíveis. É mais lento, porém mais tolerante a pausas na comunicação.</p>
+            <h4>Enlace e acesso ao meio (MAC)</h4>
+            <p>O quadro começa com o caractere “:” (0x3A) e termina com CR/LF (0x0D 0x0A). Aceita até 1 s entre
+                caracteres e verifica erros por LRC (Longitudinal Redundancy Check), que é o complemento de dois da soma
+                dos bytes da mensagem. A estrutura de endereço, função e dados é a mesma do RTU.</p>
+            <h4>Comparativo RTU e ASCII</h4>
+            <div class="tabela">
+                <table>
+                    <thead>
+                        <tr>
+                    <th></th>
+                    <th>Modbus RTU</th>
+                    <th>Modbus ASCII</th>
+                </tr>
+                    </thead>
+                    <tbody>
+                        <tr>
+                    <td>Codificação</td>
+                    <td>Binária (8 bits)</td>
+                    <td>2 caracteres ASCII hex por byte (7 bits)</td>
+                </tr>
+                        <tr>
+                    <td>Delimitadores</td>
+                    <td>Silêncio de 3,5 tempos de caractere</td>
+                    <td>“:” no início e CR/LF no fim</td>
+                </tr>
+                        <tr>
+                    <td>Tamanho da mensagem</td>
+                    <td>Compacta</td>
+                    <td>Cerca do dobro, mais 3 caracteres</td>
+                </tr>
+                        <tr>
+                    <td>Eficiência de vazão</td>
+                    <td>Alta</td>
+                    <td>Cerca de metade do RTU</td>
+                </tr>
+                        <tr>
+                    <td>Detecção de erro</td>
+                    <td>CRC‑16 (2 bytes)</td>
+                    <td>LRC (1 byte, enviado em 2 caracteres)</td>
+                </tr>
+                        <tr>
+                    <td>Tolerância entre caracteres</td>
+                    <td>1,5 tempo de caractere</td>
+                    <td>Até 1 s</td>
+                </tr>
+                        <tr>
+                    <td>Aplicação</td>
+                    <td>Padrão em chão de fábrica, onde o desempenho importa</td>
+                    <td>Enlaces lentos ou ruidosos (rádio, modem) e depuração com terminal serial</td>
+                </tr>
+                    </tbody>
+                </table>
+                </div>
+            <p class="pir"><strong>Pirâmide da automação:</strong> nível 1 (campo) e controle.</p>
+        </section>
+        <section class="item">
+            <h3>ESTUDO DE CASO: LEITURA COM A FUNÇÃO 0x03</h3>
+            <p>O mestre lê 2 Holding Registers a partir do endereço 0 (40001 e 40002) do escravo 1.</p>
+            <h4>Requisição do mestre: 01 03 00 00 00 02 C4 0B</h4>
+            <div class="tabela">
+                <table>
+                    <thead>
+                        <tr>
+                    <th>Campo</th>
+                    <th>Bytes</th>
+                    <th>Significado</th>
+                </tr>
+                    </thead>
+                    <tbody>
+                        <tr>
+                    <td>Endereço do escravo</td>
+                    <td>01</td>
+                    <td>Escravo 1</td>
+                </tr>
+                        <tr>
+                    <td>Função</td>
+                    <td>03</td>
+                    <td>Read Holding Registers</td>
+                </tr>
+                        <tr>
+                    <td>Endereço inicial</td>
+                    <td>00 00</td>
+                    <td>Registrador 0 (40001)</td>
+                </tr>
+                        <tr>
+                    <td>Quantidade</td>
+                    <td>00 02</td>
+                    <td>2 registradores</td>
+                </tr>
+                        <tr>
+                    <td>CRC‑16</td>
+                    <td>C4 0B</td>
+                    <td>0x0BC4 em little‑endian</td>
+                </tr>
+                    </tbody>
+                </table>
+                </div>
+            <h4>Resposta do escravo: 01 03 04 00 0A 00 14 DA 3E</h4>
+            <div class="tabela">
+                <table>
+                    <thead>
+                        <tr>
+                    <th>Campo</th>
+                    <th>Bytes</th>
+                    <th>Significado</th>
+                </tr>
+                    </thead>
+                    <tbody>
+                        <tr>
+                    <td>Endereço do escravo</td>
+                    <td>01</td>
+                    <td>Escravo que responde</td>
+                </tr>
+                        <tr>
+                    <td>Função</td>
+                    <td>03</td>
+                    <td>Eco da função (sem erro)</td>
+                </tr>
+                        <tr>
+                    <td>Contagem de bytes</td>
+                    <td>04</td>
+                    <td>2 registradores × 2 bytes</td>
+                </tr>
+                        <tr>
+                    <td>Registrador 40001</td>
+                    <td>00 0A</td>
+                    <td>10 em decimal</td>
+                </tr>
+                        <tr>
+                    <td>Registrador 40002</td>
+                    <td>00 14</td>
+                    <td>20 em decimal</td>
+                </tr>
+                        <tr>
+                    <td>CRC‑16</td>
+                    <td>DA 3E</td>
+                    <td>0x3EDA em little‑endian</td>
+                </tr>
+                    </tbody>
+                </table>
+                </div>
+            <h4>Validação do CRC‑16</h4>
+            <p>Parte‑se de 0xFFFF. Para cada byte, faz‑se XOR com o byte e, em 8 deslocamentos à direita, aplica‑se XOR
+                com 0xA001 sempre que o bit expulso for 1. Sobre 01 03 00 00 00 02 o resultado é 0x0BC4, enviado como C4
+                0B. O receptor recalcula o CRC sobre todos os bytes, incluindo o CRC recebido; se o resultado for 0, o
+                quadro está íntegro. Em ASCII, a mesma requisição seria “:010300000002FA” seguida de CR/LF, com LRC FA.
+            </p>
+        </section>
+    </main>
+    <footer>Pesquisa técnica • Curso Técnico em Cibersistemas • SENAI © ™</footer>
+</body>
+
+</html>
