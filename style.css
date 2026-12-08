@@ -158,3 +158,37 @@ footer {
         padding: 1rem
     }
 }
+
+ .conversor label {
+            display: block;
+            font-weight: bold;
+            margin: .8rem 0 .3rem;
+            color: #1b3a5c
+        }
+
+        .conversor input,
+        .conversor select {
+            width: 100%;
+            max-width: 420px;
+            padding: .6rem .8rem;
+            font-size: 1rem;
+            border: 1px solid #d9e2ec;
+            border-radius: 6px;
+            background: #fff
+        }
+
+        .exemplo {
+            font-size: .9rem;
+            color: #52606d
+        }
+
+        .erro {
+            color: #b42318;
+            font-weight: bold
+        }
+
+        .resultado {
+            font-family: Consolas, monospace;
+            font-size: 1.05rem;
+            word-break: break-all
+        }

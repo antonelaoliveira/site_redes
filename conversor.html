@@ -1,0 +1,167 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Conversor de IP | Redes Industriais e Protocolos</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+    <header>
+        <h1>Redes Industriais e Protocolos de Comunicação</h1>
+        <nav><a href="index.html">Início</a><a
+                href="rede.html">Rede e meios</a><a
+                href="ethernet-industrial.html">Ethernet industrial</a><a
+                href="seriais.html">Seriais e barramentos</a><a
+                href="processo.html">Instrumentação</a><a
+                href="campo.html">Dispositivos de campo</a><a
+                href="integracao.html">Integração</a><a
+                href="colaborativas.html">Redes colaborativas</a><a
+                href="modbus.html">Modbus-rtu</a><a
+                href="comparacao.html">Comparação</a><a
+                href="conversor.html" class="ativo">Conversor de IP</a></nav>
+    </header>
+
+    <main>
+        <h2>Conversor de endereço IP</h2>
+
+        <section class="item conversor">
+            <h3>ESCOLHA O FORMATO E DIGITE O IP</h3>
+            <p>Primeiro escolha em qual formato você vai digitar o IP. Depois digite os 4 octetos separados por ponto
+                e a página converte para os outros dois formatos na hora.</p>
+
+            <label for="tipo">1. Formato que vou digitar:</label>
+            <select id="tipo" onchange="mudarTipo()">
+                <option value="decimal">Decimal (ex.: 192.168.0.1)</option>
+                <option value="binario">Binário (ex.: 11000000.10101000.00000000.00000001)</option>
+                <option value="hexa">Hexadecimal (ex.: C0.A8.00.01)</option>
+            </select>
+
+            <label for="ip">2. Digite o IP:</label>
+            <input type="text" id="ip" placeholder="192.168.0.1" oninput="converter()">
+            <p class="exemplo">Exemplo: <span id="exemplo">192.168.0.1</span></p>
+
+            <p id="erro" class="erro"></p>
+
+            <!-- Esta parte só aparece depois de converter -->
+            <div id="saida" style="display:none">
+                <div class="tabela">
+                    <table>
+                        <thead>
+                            <tr>
+                                <th>Octeto</th>
+                                <th>Decimal</th>
+                                <th>Binário</th>
+                                <th>Hexadecimal</th>
+                            </tr>
+                        </thead>
+                        <tbody id="linhas"></tbody>
+                    </table>
+                </div>
+
+                <p class="pir resultado"><strong>Decimal:</strong> <span id="dec"></span></p>
+                <p class="pir resultado"><strong>Binário:</strong> <span id="bin"></span></p>
+                <p class="pir resultado"><strong>Hexadecimal:</strong> <span id="hex"></span></p>
+            </div>
+        </section>
+    </main>
+
+    <footer>Pesquisa técnica • Curso Técnico em Cibersistemas • SENAI © ™</footer>
+
+    <script>
+    
+        var bases = { decimal: 10, binario: 2, hexa: 16 };
+
+      
+        var exemplos = {
+            decimal: "192.168.0.1",
+            binario: "11000000.10101000.00000000.00000001",
+            hexa: "C0.A8.00.01"
+        };
+
+        
+        var permitidos = {
+            decimal: /^[0-9]+$/,
+            binario: /^[01]+$/,
+            hexa: /^[0-9a-fA-F]+$/
+        };
+
+
+        function mudarTipo() {
+            var tipo = document.getElementById("tipo").value;
+            document.getElementById("ip").value = "";
+            document.getElementById("ip").placeholder = exemplos[tipo];
+            document.getElementById("exemplo").textContent = exemplos[tipo];
+            document.getElementById("erro").textContent = "";
+            document.getElementById("saida").style.display = "none";
+        }
+
+
+        function converter() {
+            var tipo = document.getElementById("tipo").value;
+            var texto = document.getElementById("ip").value.trim();
+
+
+            var partes = texto.split(".");
+
+   
+            document.getElementById("erro").textContent = "";
+            document.getElementById("saida").style.display = "none";
+
+        
+            if (texto === "") {
+                return;
+            }
+
+  
+            if (partes.length !== 4) {
+                document.getElementById("erro").textContent = "O IP precisa ter 4 números separados por ponto.";
+                return;
+            }
+
+            var linhas = "";
+            var listaDec = [];
+            var listaBin = [];
+            var listaHex = [];
+
+            for (var i = 0; i < 4; i++) {
+                
+                if (!permitidos[tipo].test(partes[i])) {
+                    document.getElementById("erro").textContent = "Valor inválido para o formato escolhido: \"" + partes[i] + "\".";
+                    return;
+                }
+
+                var numero = parseInt(partes[i], bases[tipo]);
+
+                
+                if (numero > 255) {
+                    document.getElementById("erro").textContent = "Cada octeto deve ficar entre 0 e 255.";
+                    return;
+                }
+
+           
+                var decimal = numero.toString(10);
+                var binario = numero.toString(2).padStart(8, "0");
+                var hexa = numero.toString(16).toUpperCase().padStart(2, "0");
+
+                listaDec.push(decimal);
+                listaBin.push(binario);
+                listaHex.push(hexa);
+
+              
+                linhas += "<tr><td>" + (i + 1) + "º</td><td>" + decimal + "</td><td>" + binario + "</td><td>" + hexa + "</td></tr>";
+            }
+
+           
+            document.getElementById("linhas").innerHTML = linhas;
+            document.getElementById("dec").textContent = listaDec.join(".");
+            document.getElementById("bin").textContent = listaBin.join(".");
+            document.getElementById("hex").textContent = listaHex.join(".");
+            document.getElementById("saida").style.display = "block";
+        }
+    </script>
+</body>
+
+</html>
