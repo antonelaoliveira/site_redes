@@ -192,3 +192,22 @@ footer {
             font-size: 1.05rem;
             word-break: break-all
         }
+
+        .video {
+            background-color: white;
+            width: 100%;
+            margin: 30px auto;
+            padding: 20px;
+            border-radius: 15px;
+            box-sizing: border-box;
+        }
+
+        .video iframe {
+            display: block;
+            width: 560px;
+            max-width: 100%;
+            height: 315px;
+            margin: auto;
+            border: none;
+            border-radius: 10px;
+        }
